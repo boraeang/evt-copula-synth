@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evt-copula-synth"
+version = "0.1.0"
+description = "EVT-Copula synthetic financial data generator (AR-GJR-GARCH + GPD tails + vine copula)"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Bora" }]
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "arch>=6.0",
+    "pyvinecopulib>=0.6",
+    "numba>=0.58",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["evt_copula_synth*"]
+
+[tool.pytest.ini_options]
+testpaths = ["evt_copula_synth/tests"]
+python_files = ["test_*.py"]
